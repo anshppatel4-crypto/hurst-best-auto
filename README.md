@@ -14,5 +14,8 @@ One page in English and one in Spanish. Static files: no framework, database or 
 - Permission to use the two photos (from the shop's Google listing) and the three Google reviews.
 - The domain. Listings show hurstbestauto.com, which no longer loads. Set `DOMAIN` in `build.py`.
 
+## Update the preview
+Commit and push `main`, then `git subtree push --prefix site origin gh-pages`.
+
 ## Launch
 Set `PREVIEW = False` in `build.py`, rebuild, and upload `site/`. Until then Google is told not to index it.

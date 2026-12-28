@@ -8,6 +8,7 @@ from pathlib import Path
 # ---------- shop facts: change here, updates everywhere ----------
 PREVIEW = True                       # True hides the site from Google. Set False on launch day.
 DOMAIN = "https://hurstbestauto.com"
+PREVIEW_URL = "https://anshppatel4-crypto.github.io/hurst-best-auto"
 NAME = "Hurst Best Auto Repair & Tires"
 PHONE = "817-268-2455"
 STREET, CITY, ZIP = "236 W Pipeline Rd", "Hurst", "76053"
@@ -16,6 +17,7 @@ PLACE = "ChIJGwqNxNZ-ToYRyyAbfr_Eupg"   # Google place id
 HOURS = [(8, 18)] * 5 + [(8, 16), None]  # Monday first, 24h clock, None = closed
 # -----------------------------------------------------------------
 
+BASE = PREVIEW_URL if PREVIEW else DOMAIN
 OUT = Path(__file__).parent / "site"
 TEL = "tel:+1" + PHONE.replace("-", "")
 Q = f"{NAME}, {STREET}, {CITY}, TX {ZIP}".replace("&", "%26").replace(",", "%2C").replace(" ", "+")
@@ -84,8 +86,8 @@ def page(lang):
     title = L("Hurst Best Auto Repair & Tires | Hurst, TX", "Hurst Best Auto Repair & Tires | Taller mecánico en Hurst, TX")
     desc = L(f"Brakes, A/C, transmission, electrical and general auto repair, plus new and used tires, at {STREET} in Hurst, Texas. Call {PHONE}.",
              f"Frenos, aire acondicionado, transmisión, sistema eléctrico y mecánica general, más llantas nuevas y usadas, en {STREET}, Hurst, Texas. Llame al {PHONE}.")
-    url = DOMAIN + ("/es/" if es else "/")
-    ld = {"@context": "https://schema.org", "@type": "AutoRepair", "name": NAME, "url": url, "telephone": TEL[4:], "image": DOMAIN + "/img/shop.jpg",
+    url = BASE + ("/es/" if es else "/")
+    ld = {"@context": "https://schema.org", "@type": "AutoRepair", "name": NAME, "url": url, "telephone": TEL[4:], "image": BASE + "/img/shop.jpg",
           "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": "TX", "postalCode": ZIP, "addressCountry": "US"},
           "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "availableLanguage": ["en", "es"],
           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()[i], "opens": f"{h[0]:02}:00", "closes": f"{h[1]:02}:00"} for i, h in enumerate(HOURS) if h],
@@ -106,8 +108,8 @@ def page(lang):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {'<meta name="robots" content="noindex">' if PREVIEW else ''}
-<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{DOMAIN}/"><link rel="alternate" hreflang="es" href="{DOMAIN}/es/">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{DOMAIN}/img/shop.jpg"><meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="es" href="{BASE}/es/">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}/img/shop.jpg"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="#f3d03e"><link rel="icon" href="{up}img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}{ver("style.css")}">
@@ -181,6 +183,6 @@ def page(lang):
 
 for lang, f in (("en", "index.html"), ("es", "es/index.html")):
     (OUT / f).write_text(page(lang), encoding="utf-8")
-(OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if PREVIEW else f"Allow: /\nSitemap: {DOMAIN}/sitemap.xml\n"))
-(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url><url><loc>{DOMAIN}/es/</loc></url></urlset>')
+(OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if PREVIEW else f"Allow: /\nSitemap: {BASE}/sitemap.xml\n"))
+(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}/</loc></url><url><loc>{BASE}/es/</loc></url></urlset>')
 print("Built site/index.html and site/es/index.html")
